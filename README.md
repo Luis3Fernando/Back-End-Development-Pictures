@@ -1,35 +1,35 @@
-# Back-End Development: Pictures Service
+# Back-End-Development-Pictures Lab
 
 Flask microservice that stores and serves pictures of the band's past events.
 
 ## Environment Setup
 
-1. Create the repository from the template with **Use this template** (not Fork), name it **Back-End-Development-Pictures** and make it **Public**:
-   https://github.com/ibm-developer-skills-network/luggb-Back-End-Development-Pictures
+1.  Create the repository from the template with **Use this template**: https://github.com/ibm-developer-skills-network/luggb-Back-End-Development-Pictures
+2.  Name it `Back-End-Development-Pictures` and make it **Public**
+3.  Clone git repo: `git clone https://github.com/Luis3Fernando/Back-End-Development-Pictures.git`
+4.  Get into the directory by `cd Back-End-Development-Pictures`
+5.  Run the setup script `bash ./bin/setup.sh`. A successful run ends with:
 
-2. Clone the repository and run `bin/setup.sh`:
+    ```
+    ****************************************
+     Capstone Environment Setup Complete
+    ****************************************
+    ```
 
-        git clone https://github.com/Luis3Fernando/Back-End-Development-Pictures.git
-        cd Back-End-Development-Pictures
-        bash ./bin/setup.sh
+6.  Create the virtual environment `python3.9 -m venv ~/backend-pictures-venv`
+7.  Activate it `source ~/backend-pictures-venv/bin/activate`
+8.  Verify it with `which python` and `python --version` (Python 3.9.x):
 
-   A successful run ends with `Capstone Environment Setup Complete`.
+9.  Install requirements `pip install -r requirements.txt`
 
-3. Create and activate the virtual environment `backend-pictures-venv`:
+## Run and test the service
 
-        python3.9 -m venv ~/backend-pictures-venv
-        source ~/backend-pictures-venv/bin/activate
-        pip install -r requirements.txt
-
-4. Check the version with `python --version`. Python 3.9.x is required.
-
-## Run and test
-
-        flask run --reload --debugger
-        pytest -v
+1.  Run the server `flask run --reload --debugger`
+2.  Test it: `curl -X GET -i -w '\n' localhost:5000/health`
+3.  Run the tests `pytest -v`
 
 ## Endpoints
 
-- GET /health and GET /count
-- GET /picture and POST /picture
-- GET, PUT and DELETE /picture/{id}
+1.  `GET /health` and `GET /count`
+2.  `GET /picture` and `POST /picture`
+3.  `GET`, `PUT` and `DELETE /picture/<id>`
